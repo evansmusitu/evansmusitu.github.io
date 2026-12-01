@@ -15,7 +15,8 @@ def test_public_template_excludes_404_and_conditional_pages():
 
 def test_clear_only_individually_released_conditional_route():
  xml,inc=make_sitemap('https://example.invalid',cleared_routes=['/legal/privacy/'])
- assert len(inc)==29
+ assert len(inc)==35-1-4
+ assert '/company/leadership/' in inc
  assert '/legal/privacy/' in inc and '/status/' not in inc
 
 def test_reject_unapproved_origin_shape_and_extra_clearance():
