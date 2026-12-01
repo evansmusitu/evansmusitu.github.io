@@ -20,7 +20,7 @@ DST=BASE/'dist'
 ASSETS=BASE/'assets'
 TEMPLATES=BASE/'templates'
 ROUTES=[
- '/','/company/','/trust/','/accessibility/','/products/','/products/axiom/',
+ '/','/company/','/company/leadership/','/trust/','/accessibility/','/products/','/products/axiom/',
  '/products/education/','/products/foundry/','/products/markets/','/products/fmi/',
  '/products/worldfabric/','/products/education/chemistry-rescue/',
  '/products/foundry/studio/','/solutions/','/solutions/finance-research/',
@@ -56,7 +56,7 @@ def canonical_origin(mode:str)->str|None:
 def validate(records:dict)->None:
  if set(records)!=set(ROUTES):
   raise ValueError('Route inventory mismatch: missing '+str(set(ROUTES)-set(records))+' extras '+str(set(records)-set(ROUTES)))
- if len(ROUTES)!=34:raise ValueError('Master route count changed')
+ if len(ROUTES)!=35:raise ValueError('Master route count changed')
  for route,info in records.items():
   if not(route.startswith('/') and route.endswith('/')):raise ValueError('Route shape '+route)
   for name in ('main','title','description'):
@@ -106,7 +106,7 @@ def render_header(route:str,template:str)->str:
  elif route.startswith('/solutions/'):group='Solutions'
  elif route.startswith('/experiences/') or route.startswith('/ecosystem/'):group='Experiences'
  elif route.startswith('/research/') or route.startswith('/evidence/') or route.startswith('/news/'):group='Research'
- elif route in ('/company/','/trust/','/accessibility/','/contact/'):group='Company'
+ elif route in ('/company/','/company/leadership/','/trust/','/accessibility/','/contact/'):group='Company'
  elif route in ('/resources/','/developers/','/support/','/sitemap/'):group='Resources'
  rendered=template.rstrip()
  if group:
@@ -191,8 +191,8 @@ def build()->dict:
   for name in ('studio-demo-82s.mp4','studio-poster.png'):
    shutil.copyfile(ASSETS/name,asset_dest/name)
  public=json.loads((BASE/'content/public-records.json').read_text(encoding='utf-8'))
- if len(public.get('families',[]))!=6 or len(public.get('routes',[]))!=34:
-  raise ValueError('Public record content does not match the authorized six families / 34 routes')
+ if len(public.get('families',[]))!=6 or len(public.get('routes',[]))!=35:
+  raise ValueError('Public record content does not match the authorized six families / 35 routes')
  public_routes={x.get('path') for x in public['routes']}
  if public_routes!=set(ROUTES):raise ValueError('Public routes index out of sync with master')
  if len({x.get('id') for x in public['evidence']})!=len(public['evidence']):
