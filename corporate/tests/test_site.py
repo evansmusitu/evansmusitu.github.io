@@ -138,7 +138,14 @@ def test_founder_leadership_addition():
  assert m and len(m.select('section'))==4
  assert 'Evans Musitu' in m.get_text(' ',strip=True) and 'Founder of MUSITU' in m.get_text(' ',strip=True)
  imgs=m.select('img')
- assert len(imgs)==2 and all(i['src'].startswith('data:image/jpeg;base64,') and i.get('alt') for i in imgs)
+ assert [i['src'] for i in imgs]==['/assets/leadership-founder.jpg','/assets/leadership-harare.jpg']
+ assert all(i.get('alt') for i in imgs)
+ for i in imgs:
+  asset=DIST/i['src'].lstrip('/')
+  assert asset.is_file() and asset.stat().st_size < 250000
+  assert asset.read_bytes().startswith(b'\xff\xd8\xff')
+  assert asset.read_bytes()==(ROOT/i['src'].lstrip('/')).read_bytes()
+ assert path_for('/company/leadership/').stat().st_size < 250000
  assert soup_for('/company/').select_one('a[href="/company/leadership/"]')
  assert not soup_for('/').select_one('.musitu-leadership-v1')
  assert not m.select('[style],script,iframe')
