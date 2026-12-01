@@ -241,6 +241,13 @@
       "search_intent": "informational",
       "target_scope": "international-English",
       "review_status": "proposed"
+    },
+    "/company/leadership/": {
+      "primary_query": "MUSITU founder Evans Musitu",
+      "page_kind": "organization",
+      "search_intent": "informational",
+      "target_scope": "international-English",
+      "review_status": "proposed"
     }
   }
 }

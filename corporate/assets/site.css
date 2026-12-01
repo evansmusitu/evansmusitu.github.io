@@ -317,3 +317,48 @@ body::before{height:700px;background:radial-gradient(ellipse at 83% 7%,rgba(112,
 .axiom-filter-bar,.enquiry-builder{display:none}
 .has-js .axiom-filter-bar{display:flex}
 .has-js .enquiry-builder{display:grid}
+
+/* MUSITU V1 leadership only — do not apply to the shared site shell. */
+.musitu-leadership-v1{background:#090D12;color:#F4F1E8;font:16px/1.65 Inter,system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:1000px;margin-inline:auto;overflow-wrap:break-word}
+.musitu-leadership-v1 *{box-sizing:border-box}
+.musitu-leadership-v1 a{color:inherit;text-decoration:none}
+.musitu-leadership-v1 a:focus-visible{outline:3px solid #72D6FF;outline-offset:4px}
+.musitu-leadership-v1 .mv1-ivory a:focus-visible{outline-color:#23637C}
+.musitu-leadership-v1 svg{display:block;width:100%;height:auto}
+.musitu-leadership-v1 .mv1-inside{max-width:840px;margin-inline:auto;min-width:0}
+.musitu-leadership-v1 section{padding:clamp(24px,5vw,56px)}
+.musitu-leadership-v1 h1,.musitu-leadership-v1 h2,.musitu-leadership-v1 h3,.musitu-leadership-v1 p{margin:0}
+.musitu-leadership-v1 h1{font-size:clamp(32px,5vw,58px);line-height:1.13;letter-spacing:-.035em;font-weight:750}
+.musitu-leadership-v1 h2{font-size:clamp(27px,4vw,45px);line-height:1.18;letter-spacing:-.025em;font-weight:750}
+.musitu-leadership-v1 h3{font-size:21px;line-height:1.35;font-weight:700}
+.musitu-leadership-v1 .mv1-eyebrow{font-size:12px;font-weight:650;letter-spacing:.08em;color:#E6B85C}
+.musitu-leadership-v1 .mv1-stack{display:grid;gap:17px}
+.musitu-leadership-v1 .mv1-dark{background:#090D12}
+.musitu-leadership-v1 .mv1-ivory{background:#F2EFE8;color:#151B22}
+.musitu-leadership-v1 .mv1-ivory .mv1-eyebrow{color:#68635B}
+.musitu-leadership-v1 .mv1-ivory p{color:#333F49}
+.musitu-leadership-v1 .mv1-muted{color:#A9B6C5}
+.musitu-leadership-v1 .mv1-hero p{color:#ADB9C7}
+.musitu-leadership-v1 .mv1-actions{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.musitu-leadership-v1 .mv1-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border:1px solid #8A9BAD;border-radius:5px;font-size:14px;font-weight:550}
+.musitu-leadership-v1 .mv1-button:hover,.musitu-leadership-v1 .mv1-evidence-link:hover{text-decoration:underline}
+.musitu-leadership-v1 .mv1-portrait{width:100%;aspect-ratio:16/10;object-fit:contain;display:block;border-radius:6px;height:auto}
+.musitu-leadership-v1 .mv1-founder{background:#131D28}
+.musitu-leadership-v1 .mv1-founder .mv1-role{color:#E6B85C}
+.musitu-leadership-v1 .mv1-meta{color:#A9B6C5;font-size:14px}
+.musitu-leadership-v1 .mv1-frontier{display:grid;grid-template-columns:32px minmax(0,1fr) 20px;gap:14px;padding:16px 0;border-top:1px solid #D2D0C8;align-items:start;min-height:44px}
+.musitu-leadership-v1 .mv1-frontier:hover h3{text-decoration:underline;text-underline-offset:3px}
+.musitu-leadership-v1 .mv1-frontier p{font-size:14px;color:#59626C}
+.musitu-leadership-v1 .mv1-num-cyan{color:#23637C}.musitu-leadership-v1 .mv1-num-gold{color:#795B1D}.musitu-leadership-v1 .mv1-num-violet{color:#685098}
+.musitu-leadership-v1 .mv1-engineering{background:#0B1119}
+.musitu-leadership-v1 .mv1-evidence-link{color:#72D6FF;justify-self:start;min-height:44px;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:4px}
+.musitu-leadership-v1 .mv1-contact{background:#101B26}
+.musitu-leadership-v1 .mv1-contact .mv1-button{background:#F4F1E8;color:#101B26;display:flex;text-align:center;padding:13px;border:0}
+.musitu-leadership-v1 .mv1-foot{border-top:1px solid #354454;padding-top:18px;gap:8px}
+.musitu-leadership-v1 .mv1-foot a{overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:flex;align-items:center;justify-self:start}
+.musitu-leadership-v1 .mv1-small{font-size:14px}
+@media(max-width:400px){.musitu-leadership-v1 .mv1-frontier{grid-template-columns:26px minmax(0,1fr) 16px;gap:8px}}
+@media(prefers-reduced-motion:reduce){.musitu-leadership-v1 *{scroll-behavior:auto}}
+
+.musitu-leadership-v1 .mv1-harare{padding:clamp(20px,4vw,40px)}.musitu-leadership-v1 .mv1-harare figure{margin:0}.musitu-leadership-v1 .mv1-harare img{display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;background:#DDE2E5;border-radius:6px}.musitu-leadership-v1 .mv1-harare figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding-top:12px}.musitu-leadership-v1 .mv1-harare-place{font-size:15px;font-weight:650}.musitu-leadership-v1 .mv1-harare-credit{font-size:12px;color:#59626C}.musitu-leadership-v1 .mv1-harare-credit a{text-decoration:underline;text-underline-offset:3px}
+
