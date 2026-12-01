@@ -15,10 +15,10 @@ def soup_for(route):return BeautifulSoup(path_for(route).read_text(), 'html.pars
 
 
 def test_route_count_and_exact_master():
- assert len(ROUTES)==34
+ assert len(ROUTES)==35
  assert set(ROUTES)==set(SITE)
- assert len(set(ROUTES))==34
- assert len(list(DIST.rglob('index.html')))==34
+ assert len(set(ROUTES))==35
+ assert len(list(DIST.rglob('index.html')))==35
 
 def test_cloudflare_pages_unknown_routes_have_a_true_noindex_404_document():
  # Cloudflare Pages serves the root homepage with HTTP 200 on unknown paths
@@ -74,7 +74,7 @@ def test_families_and_public_info():
  payload=json.loads(script.strip()[len(prefix):].rstrip(';'))
  families=payload['families'];assert len(families)==6
  assert set(f['id'] for f in families)=={'axiom','education','foundry','markets','fmi','worldfabric'}
- assert len(payload['routes'])==34
+ assert len(payload['routes'])==35
  assert all(e['limits'] and e['kind'] and e['date'] and e['claim'] for e in payload['evidence'])
  assert not any('private' in e['link'].lower() for e in payload['evidence'])
  assert 'customer billing' not in soup_for('/products/axiom/').title.get_text().lower()
@@ -130,3 +130,15 @@ def test_generated_asset_size_policy():
   if p.is_file() and p.name!='manifest.json' and p.relative_to(DIST).as_posix() not in allowed_large:
    assert p.stat().st_size < 250000, p
  assert (DIST/'assets/studio-demo-82s.mp4').stat().st_size==1540312
+
+
+def test_founder_leadership_addition():
+ b=soup_for('/company/leadership/')
+ m=b.select_one('main.musitu-leadership-v1')
+ assert m and len(m.select('section'))==4
+ assert 'Evans Musitu' in m.get_text(' ',strip=True) and 'Founder of MUSITU' in m.get_text(' ',strip=True)
+ imgs=m.select('img')
+ assert len(imgs)==2 and all(i['src'].startswith('data:image/jpeg;base64,') and i.get('alt') for i in imgs)
+ assert soup_for('/company/').select_one('a[href="/company/leadership/"]')
+ assert not soup_for('/').select_one('.musitu-leadership-v1')
+ assert not m.select('[style],script,iframe')
